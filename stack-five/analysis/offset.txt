@@ -1,0 +1,18 @@
+# Offset calculation for stack-five
+
+- Se utilizó un patrón cíclico de 200 bytes para provocar un crash controlado:
+
+	(gdb) run <<< $(python3 -c 'from pwn import *; print(cyclic(200))')
+
+- El programa recibió una señal SIGSEGV y el registro RIP fue sobrescrito con:
+
+	RIP = 0x6ad231e6894856e6
+
+Este valor corresponde a una posición dentro del patrón generado por pwntools.
+
+- Para calcular el offset exacto:
+
+	python3 -c 'from pwn import *; print(cyclic_find(0x6ad231e6894856e6))'
+
+Resultado:
+Offset = 72 bytes
